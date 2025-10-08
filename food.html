@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الطعام - Smart Tourism</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    body{font-family:Tahoma;background:#ffeef0;padding:18px;direction:rtl}
+    header{display:flex;justify-content:space-between;align-items:center}
+    .langbtn{padding:6px 10px;border-radius:6px;border:none;background:#e91e63;color:#fff;cursor:pointer}
+    .list{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+    .r{background:white;border-radius:10px;overflow:hidden;width:300px;box-shadow:0 3px 8px rgba(0,0,0,.06)}
+    .r img{width:100%;height:170px;object-fit:cover}
+    .r .info{padding:10px;text-align:left}
+    .r h3{margin:0;color:#c2185b}
+    .r p{margin:6px 0;color:#444}
+    .r a{display:inline-block;margin-top:8px;background:#ff4081;color:white;padding:8px 12px;border-radius:8px;text-decoration:none}
+  </style>
+</head>
+<body>
+<header>
+  <div><h1 id="title">تجارب الطعام</h1><p id="subtitle">اكتشف أشهى المطاعم المحلية والعالمية</p></div>
+  <div><button class="langbtn" onclick="setLanguage('ar')">🇪🇬 عربي</button><button class="langbtn" onclick="setLanguage('en')">🇬🇧 English</button></div>
+</header>
+
+<div class="list" id="foodList"></div>
+
+<footer style="text-align:center;margin-top:20px"><a href="index.html">⬅️ العودة للرئيسية</a></footer>
+
+<script>
+const RESTS = [
+  {id:'r1', img:'https://upload.wikimedia.org/wikipedia/commons/6/6e/Restaurant.jpg', map:'https://www.google.com/maps?q=best+restaurant', ar:{title:'مطعم النيل',desc:'أطباق مصرية تقليدية وطعم رائع'}, en:{title:'Nile Restaurant',desc:'Traditional Egyptian dishes with great taste'}},
+  {id:'r2', img:'https://upload.wikimedia.org/wikipedia/commons/3/3c/Restaurant_interior.jpg', map:'https://www.google.com/maps?q=seafood+restaurant', ar:{title:'مطعم البحر',desc:'مأكولات بحرية طازجة'}, en:{title:'Seafood Restaurant',desc:'Fresh seafood dishes'}}
+];
+
+let L='ar';
+function renderFood(){
+  const box=document.getElementById('foodList'); box.innerHTML='';
+  for(const r of RESTS){
+    const t=r[L];
+    const el=document.createElement('div'); el.className='r';
+    el.innerHTML=`<img src="${r.img}"><div class="info"><h3>${t.title}</h3><p>${t.desc}</p><a href="${r.map}" target="_blank">${L==='ar'?'عرض على الخريطة':'Open on Map'}</a></div>`;
+    box.appendChild(el);
+  }
+}
+function setLanguage(l){ L=l; document.getElementById('title').innerText = l==='ar'?'تجارب الطعام':'Food Experiences'; document.getElementById('subtitle').innerText = l==='ar'?'اكتشف أشهى المطاعم المحلية والعالمية':'Discover delicious local and international dishes'; renderFood();}
+renderFood();
+</script>
+</body>
+</html>

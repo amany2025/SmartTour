@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأماكن السياحية - تجربة تفاعلية</title>
+  <style>
+    body { font-family: Tahoma; background: #f0f7f7; padding: 20px; margin:0; }
+    .lang-buttons { text-align: center; margin-bottom: 20px; }
+    .lang-buttons button { padding: 8px 12px; margin: 0 5px; border:none; border-radius:6px; background:#2e7d32; color:#fff; cursor:pointer; }
+
+    h1 { text-align:center; color:#2e7d32; margin-bottom:10px; }
+    p#desc { text-align:center; color:#555; margin-bottom:30px; font-size:16px; }
+
+    .cards { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+    .card { background:#fff; border-radius:12px; overflow:hidden; width:280px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s; text-align:center; cursor:pointer; }
+    .card:hover { transform: scale(1.05); }
+    .card img { width:100%; height:180px; object-fit:cover; }
+    .card h3 { margin:10px 0; color:#00796b; }
+    .card p { padding:0 10px 10px; color:#555; font-size:14px; }
+
+    .back { display:inline-block; margin-top:30px; text-decoration:none; background:#2e7d32; color:#fff; padding:8px 12px; border-radius:6px; text-align:center; }
+    .back:hover { background:#1b4d23; }
+
+    /* نافذة المعلومات */
+    #infoModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); color:white; z-index:1000; overflow:auto; padding:20px; }
+    #infoModal span { position:absolute; top:20px; right:30px; font-size:30px; cursor:pointer; }
+    #infoContent { max-width:700px; margin:60px auto; text-align:center; }
+    #infoContent img { width:100%; max-width:600px; border-radius:10px; margin:10px 0; }
+    #infoContent a { color:#00bcd4; text-decoration:none; }
+    #infoContent a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+
+  <!-- أزرار اللغة -->
+  <div class="lang-buttons">
+    <button onclick="setLanguage('ar')">🇪🇬 عربي</button>
+    <button onclick="setLanguage('en')">🇬🇧 English</button>
+  </div>
+
+  <h1 id="title">🏝️ أفضل الأماكن السياحية</h1>
+  <p id="desc">اكتشف الشواطئ الساحرة، والمناطق التاريخية، والمناظر الطبيعية الخلابة.</p>
+
+  <!-- بطاقات الأماكن -->
+  <div class="cards">
+    <div class="card" onclick="openInfo('aswan')">
+      <img src="images/aswan.jpg" alt="أسوان">
+      <h3>نهر النيل - أسوان</h3>
+      <p>تجربة لا تُنسى على ضفاف النيل.</p>
+    </div>
+
+    <div class="card" onclick="openInfo('pyramids')">
+      <img src="images/pyramids.jpg" alt="الأهرامات">
+      <h3>الأهرامات - الجيزة</h3>
+      <p>استكشف عجائب مصر القديمة.</p>
+    </div>
+
+    <div class="card" onclick="openInfo('saint')">
+      <img src="images/saint.jpg" alt="سانت كاترين">
+      <h3>سانت كاترين - سيناء</h3>
+      <p>مغامرة في قلب الجبال وروعة الطبيعة.</p>
+    </div>
+  </div>
+
+  <!-- نافذة المعلومات -->
+  <div id="infoModal">
+    <span onclick="closeInfo()">✖</span>
+    <div id="infoContent"></div>
+  </div>
+
+  <!-- زر العودة -->
+  <div style="text-align:center;">
+    <a href="index.html" class="back" id="back">🏠 العودة للرئيسية</a>
+  </div>
+
+  <script>
+    // الترجمة
+    const translations = {
+      ar: { title:"🏝️ أفضل الأماكن السياحية", desc:"اكتشف الشواطئ الساحرة، والمناطق التاريخية، والمناظر الطبيعية الخلابة.", back:"🏠 العودة للرئيسية" },
+      en: { title:"🏝️ Top Tourist Attractions", desc:"Explore beautiful beaches, historic landmarks, and breathtaking views.", back:"🏠 Back to Home" }
+    };
+
+    function setLanguage(lang) {
+      document.getElementById("title").innerText = translations[lang].title;
+      document.getElementById("desc").innerText = translations[lang].desc;
+      document.getElementById("back").innerText = translations[lang].back;
+      document.body.style.direction = lang === "ar" ? "rtl" : "ltr";
+    }
+
+    // معلومات الأماكن
+    const placeInfo = {
+      aswan: {
+        title: {ar:"نهر النيل - أسوان", en:"Nile River - Aswan"},
+        img: "images/aswan.jpg",
+        desc: {ar:"تجربة لا تُنسى مع مناظر طبيعية خلابة وأنشطة ممتعة على ضفاف النيل.", en:"An unforgettable experience with beautiful scenery and fun activities on the Nile."},
+        more: {ar:"<a href='https://ar.wikipedia.org/wiki/أسوان' target='_blank'>المزيد عن أسوان</a>", en:"<a href='https://en.wikipedia.org/wiki/Aswan' target='_blank'>More about Aswan</a>"}
+      },
+      pyramids: {
+        title: {ar:"الأهرامات - الجيزة", en:"The Pyramids - Giza"},
+        img: "images/pyramids.jpg",
+        desc: {ar:"استكشف عجائب مصر القديمة وأهراماتها التاريخية الشهيرة.", en:"Explore the wonders of ancient Egypt and its famous pyramids."},
+        more: {ar:"<a href='https://ar.wikipedia.org/wiki/الأهرامات' target='_blank'>المزيد عن الأهرامات</a>", en:"<a href='https://en.wikipedia.org/wiki/Egyptian_pyramids' target='_blank'>More about the Pyramids</a>"}
+      },
+      saint: {
+        title: {ar:"سانت كاترين - سيناء", en:"Saint Catherine - Sinai"},
+        img: "images/saint.jpg",
+        desc: {ar:"مغامرة في قلب الجبال وروعة الطبيعة والتاريخ الديني العريق.", en:"An adventure in the mountains with stunning nature and rich religious history."},
+        more: {ar:"<a href='https://ar.wikipedia.org/wiki/دير_سانت_كاترين' target='_blank'>المزيد عن سانت كاترين</a>", en:"<a href='https://en.wikipedia.org/wiki/Saint_Catherine%27s_Monastery' target='_blank'>More about Saint Catherine</a>"}
+      }
+    };
+
+    let currentLang = 'ar';
+
+    function openInfo(place) {
+      const info = placeInfo[place];
+      document.getElementById('infoContent').innerHTML = `
+        <h2>${info.title[currentLang]}</h2>
+        <img src="${info.img}" alt="${info.title[currentLang]}">
+        <p>${info.desc[currentLang]}</p>
+        <p>${info.more[currentLang]}</p>
+      `;
+      document.getElementById('infoModal').style.display = 'block';
+    }
+
+    function closeInfo() {
+      document.getElementById('infoModal').style.display = 'none';
+    }
+
+    // تحديث اللغة عند التبديل
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById("title").innerText = translations[lang].title;
+      document.getElementById("desc").innerText = translations[lang].desc;
+      document.getElementById("back").innerText = translations[lang].back;
+    }
+  </script>
+
+</body>
+</html>

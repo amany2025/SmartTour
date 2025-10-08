@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأماكن السياحية</title>
+  <style>
+    body { font-family: Tahoma; background: #f0f7f7; padding: 20px; margin:0; }
+    .lang-buttons { text-align: center; margin-bottom: 20px; }
+    .lang-buttons button { padding: 8px 12px; margin: 0 5px; border:none; border-radius:6px; background:#2e7d32; color:#fff; cursor:pointer; }
+    
+    h1 { text-align:center; color:#2e7d32; margin-bottom:10px; }
+    p#desc { text-align:center; color:#555; margin-bottom:30px; font-size:16px; }
+
+    .cards { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+    .card { background:#fff; border-radius:12px; overflow:hidden; width:280px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s; text-align:center; }
+    .card:hover { transform: scale(1.05); }
+    .card img { width:100%; height:180px; object-fit:cover; }
+    .card h3 { margin:10px 0; color:#00796b; }
+    .card p { padding:0 10px 10px; color:#555; font-size:14px; }
+
+    .back { display:inline-block; margin-top:30px; text-decoration:none; background:#2e7d32; color:#fff; padding:8px 12px; border-radius:6px; text-align:center; }
+    .back:hover { background:#1b4d23; }
+  </style>
+</head>
+<body>
+
+  <div class="lang-buttons">
+    <button onclick="setLanguage('ar')">🇪🇬 عربي</button>
+    <button onclick="setLanguage('en')">🇬🇧 English</button>
+  </div>
+
+  <h1 id="title">🏝️ أفضل الأماكن السياحية</h1>
+  <p id="desc">اكتشف الشواطئ الساحرة، والمناطق التاريخية، والمناظر الطبيعية الخلابة.</p>
+
+  <div class="cards">
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Aswan_Nile.jpg" alt="أسوان">
+      <h3>نهر النيل - أسوان</h3>
+      <p>تجربة لا تُنسى مع مناظر طبيعية خلابة وأنشطة ممتعة على ضفاف النيل.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Giza_Pyramids_2016_01.jpg" alt="الأهرامات">
+      <h3>الأهرامات - الجيزة</h3>
+      <p>استكشف عجائب مصر القديمة وأهراماتها التاريخية الشهيرة.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Saint_Catherine%27s_Monastery.jpg" alt="سيناء">
+      <h3>سانت كاترين - سيناء</h3>
+      <p>مغامرة في قلب الجبال وروعة الطبيعة والتاريخ الديني العريق.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;">
+    <a href="index.html" class="back" id="back">🏠 العودة للرئيسية</a>
+  </div>
+
+  <script>
+    const translations = {
+      ar: {
+        title: "🏝️ أفضل الأماكن السياحية",
+        desc: "اكتشف الشواطئ الساحرة، والمناطق التاريخية، والمناظر الطبيعية الخلابة.",
+        back: "🏠 العودة للرئيسية"
+      },
+      en: {
+        title: "🏝️ Top Tourist Attractions",
+        desc: "Explore beautiful beaches, historic landmarks, and breathtaking views.",
+        back: "🏠 Back to Home"
+      }
+    };
+
+    function setLanguage(lang) {
+      document.getElementById("title").innerText = translations[lang].title;
+      document.getElementById("desc").innerText = translations[lang].desc;
+      document.getElementById("back").innerText = translations[lang].back;
+      document.body.style.direction = lang === "ar" ? "rtl" : "ltr";
+    }
+  </script>
+
+</body>
+</html>

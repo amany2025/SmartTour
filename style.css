@@ -1,0 +1,58 @@
+body {
+  font-family: "Tahoma", sans-serif;
+  background-color: #f0f8ff;
+  text-align: center;
+  padding: 30px;
+  direction: rtl;
+}
+
+h1 {
+  color: #0077b6;
+}
+
+.lang-buttons {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 5px 10px;
+  margin-left: 5px;
+  border: none;
+  border-radius: 5px;
+  background-color: #0096c7;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0077b6;
+}
+
+.links a {
+  display: inline-block;
+  margin: 10px;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: white;
+  background-color: #48cae4;
+  border-radius: 10px;
+}
+
+.links a:hover {
+  background-color: #0096c7;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 15px;
+  background-color: #0077b6;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.back:hover {
+  background-color: #023e8a;
+}
